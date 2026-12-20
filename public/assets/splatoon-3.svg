@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d0b4f"/>
+      <stop offset="50%" stop-color="#4318a8"/>
+      <stop offset="100%" stop-color="#10182b"/>
+    </linearGradient>
+    <linearGradient id="neonYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff44f"/>
+      <stop offset="100%" stop-color="#c9e600"/>
+    </linearGradient>
+    <linearGradient id="neonPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+
+  <!-- Diagonal street grid background -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="2">
+    <line x1="0" y1="120" x2="1280" y2="0"/>
+    <line x1="0" y1="300" x2="1280" y2="180"/>
+    <line x1="0" y1="480" x2="1280" y2="360"/>
+    <line x1="0" y1="660" x2="1280" y2="540"/>
+  </g>
+
+  <!-- Big neon yellow ink splash -->
+  <g transform="translate(890,340)" fill="url(#neonYellow)" filter="url(#glow)">
+    <path d="M-40,-150 C-10,-210 50,-195 62,-130 C130,-165 185,-110 155,-45 C225,-25 225,55 150,70 C190,145 125,195 60,155 C45,220 -35,220 -50,155 C-125,195 -180,130 -145,65 C-215,35 -200,-50 -130,-65 C-165,-135 -100,-185 -40,-150 Z"/>
+    <circle cx="-215" cy="-120" r="24"/>
+    <circle cx="235" cy="-130" r="19"/>
+    <circle cx="245" cy="145" r="28"/>
+    <circle cx="-195" cy="155" r="17"/>
+    <circle cx="0" cy="-240" r="14"/>
+  </g>
+
+  <!-- Secondary cyan & purple splash droplets -->
+  <g fill="#22d3ee" opacity="0.9">
+    <path d="M620,160 C650,115 705,130 700,185 C740,205 715,260 660,248 C630,275 585,240 600,200 Z"/>
+    <circle cx="560" cy="145" r="12"/>
+    <circle cx="745" cy="110" r="9"/>
+  </g>
+  <g fill="url(#neonPurple)">
+    <path d="M1040,510 C1080,460 1150,475 1140,540 C1190,565 1165,630 1095,610 C1050,645 995,600 1015,545 Z"/>
+    <circle cx="965" cy="560" r="14"/>
+    <circle cx="1190" cy="485" r="11"/>
+  </g>
+
+  <!-- Stylized squid emblem inside yellow splat -->
+  <g transform="translate(890,335)" fill="#1d0b4f">
+    <polygon points="0,-108 68,20 -68,20"/>
+    <rect x="-52" y="18" width="104" height="44" rx="22"/>
+    <circle cx="-22" cy="40" r="13" fill="#ffffff"/>
+    <circle cx="22" cy="40" r="13" fill="#ffffff"/>
+    <circle cx="-20" cy="40" r="7" fill="#1d0b4f"/>
+    <circle cx="20" cy="40" r="7" fill="#1d0b4f"/>
+    <path d="M-40,58 Q-46,104 -20,96 Q0,112 20,96 Q46,104 40,58 Z"/>
+  </g>
+
+  <!-- Giant bold numeral 3 accent -->
+  <text x="1095" y="170" font-family="Orbitron, Arial, sans-serif" font-size="140" font-weight="800" fill="#22d3ee" opacity="0.28">3</text>
+
+  <g transform="translate(56,52)">
+    <rect width="204" height="34" rx="17" fill="#120733" fill-opacity="0.72" stroke="#facc15" stroke-opacity="0.8"/>
+    <circle cx="20" cy="17" r="5" fill="#facc15"/>
+    <text x="34" y="22" font-family="Orbitron, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff44f" letter-spacing="2">SWITCH BATTLE</text>
+  </g>
+</svg>

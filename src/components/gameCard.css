@@ -1,0 +1,194 @@
+.gameCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 20px;
+  border-radius: 24px;
+  background: var(--bgColor);
+  box-shadow: var(--neuShadow);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.gameCard:hover {
+  transform: translateY(-4px);
+  box-shadow: -7px -7px 18px rgba(255, 255, 255, 0.1),
+    7px 7px 20px rgba(0, 0, 0, 0.45);
+}
+
+.gameCard-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0d1d2d;
+  margin-bottom: 14px;
+}
+
+.gameCard-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gameCard:hover .gameCard-img-wrap img {
+  transform: scale(1.05);
+}
+
+/* Integrated Heart Corner Button */
+.gameCard .like {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: var(--bgColor);
+  color: #dbeafe;
+  border-radius: 0 0 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.gameCard .like:hover {
+  color: #2ce0f2;
+}
+
+.gameCard .like.active {
+  color: #0998a8;
+  text-shadow: 0 0 10px rgba(9, 152, 168, 0.65);
+}
+
+.gameCard-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-right: 42px;
+}
+
+.gameCard .gameFeature {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-right: 0;
+  width: calc(100% + 42px);
+}
+
+.gameCard .gameType {
+  background: var(--second);
+  color: #ffffff;
+  padding: 4px 11px;
+  border-radius: 10px;
+  font-family: var(--fontAccent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gameCard .gameTitle {
+  font-family: var(--fontDisplay);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+  margin-bottom: 12px;
+  width: calc(100% + 42px);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.7em;
+}
+
+.gameCard .gamePrice {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gameCard .price-discount-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gameCard .discount {
+  background: #e11d48;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.gameCard .prevPrice {
+  text-decoration: line-through;
+  color: var(--textMuted);
+  font-size: 0.84rem;
+}
+
+.gameCard .currentPrice {
+  font-family: var(--fontAccent);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+
+.gameCard .freePrice {
+  font-family: var(--fontAccent);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #34d399;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+/* Leaf-shaped Add to Bag Button */
+.gameCard .addBag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 46px;
+  border: none;
+  border-radius: 22px 0 24px 0;
+  background: var(--second);
+  color: #ffffff;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: -3px -3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.gameCard .addBag:hover {
+  background: #0bb4c7;
+  transform: scale(1.05);
+}
+
+.gameCard .addBag.in-bag {
+  background: #10b981;
+}
+
+.gameCard .addBag.in-bag:hover {
+  background: #059669;
+}

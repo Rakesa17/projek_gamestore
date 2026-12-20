@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061229"/>
+      <stop offset="50%" stop-color="#0d2a5c"/>
+      <stop offset="100%" stop-color="#1c4a82"/>
+    </linearGradient>
+    <radialGradient id="calamity" cx="72%" cy="44%" r="45%">
+      <stop offset="0%" stop-color="#60c5ff" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#ff4d6d" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#061229" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4c4"/>
+      <stop offset="50%" stop-color="#d4a03a"/>
+      <stop offset="100%" stop-color="#7c5310"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#calamity)"/>
+
+  <!-- Ancient Sheikah concentric tech rings -->
+  <g transform="translate(895,355)" fill="none" stroke="#4cc9f0">
+    <circle r="215" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="18 12"/>
+    <circle r="175" stroke-width="4" stroke-opacity="0.6" filter="url(#glow)"/>
+    <circle r="130" stroke-width="2" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- Royal Hylian Crest Wings -->
+  <g transform="translate(895,345)" fill="url(#gold)" filter="url(#glow)">
+    <path d="M-240,-55 L-130,-75 L-95,-45 L-170,-30 L-100,-18 L-65,8 L-145,10 L-80,28 L-45,52 L-22,22 L0,-18 L22,22 L45,52 L80,28 L145,10 L65,8 L100,-18 L170,-30 L95,-45 L130,-75 L240,-55 C195,25 130,68 48,74 L0,115 L-48,74 C-130,68 -195,25 -240,-55 Z"/>
+    <!-- Central Sheikah Eye / Gem -->
+    <polygon points="0,-58 34,-2 0,56 -34,-2" fill="#0d2a5c" stroke="#ffe79e" stroke-width="4"/>
+    <circle cy="-2" r="14" fill="#4cc9f0"/>
+    <circle cy="-2" r="6" fill="#ffffff"/>
+  </g>
+
+  <!-- Calamity crimson wisps -->
+  <path d="M620,620 C720,490 960,515 1190,260" fill="none" stroke="#ff4d6d" stroke-width="5" opacity="0.55" filter="url(#glow)"/>
+
+  <!-- Castle silhouette distant -->
+  <g fill="#040c1c" opacity="0.82">
+    <path d="M0,720 L0,560 L140,560 L175,490 L210,560 L380,560 L410,430 L435,560 L1280,520 L1280,720 Z"/>
+  </g>
+
+  <g transform="translate(56,52)">
+    <rect width="204" height="34" rx="17" fill="#061229" fill-opacity="0.72" stroke="#d4a03a" stroke-opacity="0.8"/>
+    <circle cx="20" cy="17" r="5" fill="#4cc9f0"/>
+    <text x="34" y="22" font-family="Orbitron, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffe79e" letter-spacing="2">SWITCH BATTLE</text>
+  </g>
+</svg>

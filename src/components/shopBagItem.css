@@ -1,0 +1,93 @@
+.shopBagItem td,
+.shopBagItem th {
+  background: transparent;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 14px 12px;
+  vertical-align: middle;
+}
+
+.bag-thumb {
+  width: 96px;
+  height: 58px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  background: #0d1d2d;
+}
+
+.bag-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bag-title-cell {
+  min-width: 180px;
+}
+
+.bag-game-title {
+  display: block;
+  font-family: var(--fontDisplay);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.bag-game-cat {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--fontAccent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #67e8f9;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.bag-discount-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(225, 29, 72, 0.22);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #fda4af;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.bag-no-discount {
+  color: var(--textMuted);
+  font-size: 0.88rem;
+}
+
+.bag-final-price {
+  font-family: var(--fontAccent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #67e8f9;
+}
+
+.removeBagBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none;
+  background: var(--bgColor);
+  color: #fda4af;
+  box-shadow: var(--neuShadowSm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.removeBagBtn:hover {
+  color: #ffffff;
+  background: #e11d48;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45);
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#072126"/>
+      <stop offset="45%" stop-color="#0f4c45"/>
+      <stop offset="80%" stop-color="#1e6b52"/>
+      <stop offset="100%" stop-color="#c9a24b"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="72%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#ffe89e" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#43d9ad" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#072126" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2b2"/>
+      <stop offset="50%" stop-color="#e5b94c"/>
+      <stop offset="100%" stop-color="#9e741f"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3cf2c1"/>
+      <stop offset="100%" stop-color="#0d6e5e"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#sunGlow)"/>
+
+  <!-- Distant clouds -->
+  <g fill="#d8fff1" opacity="0.14">
+    <ellipse cx="260" cy="210" rx="180" ry="34"/>
+    <ellipse cx="980" cy="460" rx="260" ry="42"/>
+    <ellipse cx="640" cy="140" rx="220" ry="26"/>
+    <ellipse cx="180" cy="480" rx="190" ry="30"/>
+  </g>
+
+  <!-- Floating sky islands -->
+  <g transform="translate(860,150)">
+    <polygon points="-150,45 140,45 95,120 20,165 -35,140 -95,110" fill="#163b38"/>
+    <polygon points="-150,45 140,45 80,68 -60,72" fill="#2c7a5f"/>
+    <ellipse cx="-5" cy="45" rx="146" ry="18" fill="#5fd99b" opacity="0.8"/>
+    <path d="M-20,45 L-20,-35 L10,-35 L10,45" fill="#183834"/>
+    <polygon points="-32,-35 -5,-75 22,-35" fill="#e5b94c" opacity="0.9"/>
+    <rect x="-8" y="-12" width="6" height="32" fill="#52ffd0" filter="url(#glow)"/>
+  </g>
+
+  <g transform="translate(310,190) scale(0.7)">
+    <polygon points="-110,20 110,20 75,85 0,130 -60,75" fill="#143230"/>
+    <ellipse cx="0" cy="20" rx="112" ry="14" fill="#46ba88" opacity="0.75"/>
+  </g>
+
+  <!-- Zonai golden rings -->
+  <g transform="translate(920,340)" fill="none" stroke="url(#gold)" filter="url(#glow)">
+    <circle r="190" stroke-width="2" stroke-dasharray="14 10" opacity="0.45"/>
+    <circle r="145" stroke-width="3" opacity="0.65"/>
+    <circle r="110" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.5"/>
+  </g>
+
+  <!-- Sacred sword silhouette & glowing rune -->
+  <g transform="translate(920,340) rotate(-14)">
+    <path d="M-12,18 L0,-185 L12,18 L6,35 L-6,35 Z" fill="#e6fff7" opacity="0.95" filter="url(#glow)"/>
+    <path d="M-6,-155 L0,-180 L6,-155 L4,18 L-4,18 Z" fill="url(#emerald)"/>
+    <!-- Crossguard wings -->
+    <path d="M-68,38 C-40,18 -18,22 0,32 C18,22 40,18 68,38 C46,50 24,52 0,46 C-24,52 -46,50 -68,38 Z" fill="url(#gold)"/>
+    <polygon points="0,24 10,36 0,48 -10,36" fill="#52ffd0"/>
+    <rect x="-7" y="48" width="14" height="68" rx="4" fill="#0f3c42" stroke="#e5b94c" stroke-width="2"/>
+    <polygon points="-12,116 12,116 0,136" fill="url(#gold)"/>
+  </g>
+
+  <!-- Triforce emblem -->
+  <g transform="translate(920,165) scale(0.62)" fill="url(#gold)" opacity="0.9" filter="url(#glow)">
+    <polygon points="0,-48 28,0 -28,0"/>
+    <polygon points="-28,0 0,48 -56,48"/>
+    <polygon points="28,0 56,48 0,48"/>
+  </g>
+
+  <!-- Mountains silhouette -->
+  <path d="M0,720 L0,560 L180,470 L340,540 L520,420 L680,520 L840,450 L1020,540 L1180,430 L1280,490 L1280,720 Z" fill="#091f22" opacity="0.88"/>
+  <path d="M0,720 L0,610 L210,550 L390,620 L580,535 L770,610 L980,525 L1160,600 L1280,560 L1280,720 Z" fill="#051316"/>
+
+  <!-- Floating rune particles -->
+  <g fill="#6affd8" filter="url(#glow)">
+    <circle cx="710" cy="240" r="4" opacity="0.9"/>
+    <circle cx="1090" cy="280" r="5" opacity="0.8"/>
+    <circle cx="805" cy="495" r="3.5" opacity="0.85"/>
+    <circle cx="1030" cy="465" r="4" opacity="0.7"/>
+    <circle cx="570" cy="310" r="3" opacity="0.6"/>
+    <circle cx="1140" cy="180" r="3" opacity="0.7"/>
+  </g>
+
+  <!-- Accent tag top-right -->
+  <g transform="translate(56,52)">
+    <rect width="176" height="34" rx="17" fill="#051316" fill-opacity="0.6" stroke="#e5b94c" stroke-opacity="0.65"/>
+    <circle cx="20" cy="17" r="5" fill="#43d9ad"/>
+    <text x="34" y="22" font-family="Orbitron, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffe89e" letter-spacing="2">SWITCH RPG</text>
+  </g>
+</svg>

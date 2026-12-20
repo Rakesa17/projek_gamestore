@@ -1,0 +1,11 @@
+.gameRating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.92rem;
+  color: #facc15;
+}
+
+.gameRating i {
+  filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.35));
+}

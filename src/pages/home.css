@@ -1,0 +1,23 @@
+.viewMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #67e8f9;
+  font-family: var(--fontAccent);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: 0.25s ease;
+}
+
+.viewMore i {
+  transition: transform 0.25s ease;
+}
+
+.viewMore:hover {
+  color: #ffffff;
+}
+
+.viewMore:hover i {
+  transform: translateX(5px);
+}

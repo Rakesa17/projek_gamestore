@@ -1,0 +1,243 @@
+.sideMenu {
+  width: 20%;
+  height: 100%;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 30px;
+  background: var(--bgColor);
+  box-shadow: var(--neuShadow);
+  transition: width 0.45s ease, padding 0.45s ease, transform 0.35s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: 1200;
+}
+
+.sideMenu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sideMenu .logo {
+  font-family: var(--fontDisplay);
+  position: relative;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffffff;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sideMenu .logo i {
+  font-size: 2.1rem;
+  color: var(--second);
+  filter: drop-shadow(0 0 10px rgba(9, 152, 168, 0.5));
+  flex-shrink: 0;
+}
+
+.mobile-close-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none;
+  background: var(--bgColor);
+  color: #ffffff;
+  box-shadow: var(--neuShadowSm);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.25s;
+}
+
+.mobile-close-btn:hover {
+  color: var(--second);
+}
+
+.sideMenu .nav-menu {
+  margin-top: 30px;
+  margin-bottom: auto;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  gap: 14px;
+  padding: 0;
+}
+
+.sideMenu .nav-menu li a {
+  text-decoration: none;
+  color: #d6e2ec;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  transition: 0.35s ease;
+  white-space: nowrap;
+}
+
+.sideMenu .nav-menu li a i {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.sideMenu .nav-menu li a:hover {
+  color: #ffffff;
+  box-shadow: var(--neuShadowSm);
+}
+
+.sideMenu .nav-menu li a.active {
+  color: #ffffff;
+  box-shadow: var(--neuInset);
+}
+
+.sideMenu .nav-menu li a.active i {
+  color: #2ce0f2;
+}
+
+.sideMenu .social {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: 0.35s;
+}
+
+.sideMenu .social li a {
+  text-decoration: none;
+  color: #cfdbe6;
+  font-size: 1.25rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+  box-shadow: var(--neuShadowSm);
+}
+
+.sideMenu .social li a:hover {
+  color: #2ce0f2;
+  box-shadow: var(--neuInset);
+}
+
+.sideMenu .social li a.share {
+  background: var(--second);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(9, 152, 168, 0.5);
+}
+
+.sideMenu .social li a.share:hover {
+  background: #0bb4c7;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(9, 152, 168, 0.65);
+}
+
+/* Collapsed Sidebar (Desktop) */
+.sideMenu.active {
+  width: 7%;
+  min-width: 82px;
+  padding: 28px 12px;
+  align-items: center;
+}
+
+.sideMenu.active .logo .brand,
+.sideMenu.active .nav-menu li a .navName {
+  display: none;
+}
+
+.sideMenu.active .logo {
+  justify-content: center;
+  gap: 0;
+}
+
+.sideMenu.active .nav-menu {
+  width: 100%;
+  align-items: center;
+}
+
+.sideMenu.active .nav-menu li {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.sideMenu.active .nav-menu li a {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+  border-radius: 16px;
+}
+
+.sideMenu.active .social {
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tablet & Mobile Slide-in Drawer */
+@media (max-width: 991px) {
+  .sideMenu,
+  .sideMenu.active {
+    position: fixed;
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: min(290px, calc(100vw - 48px));
+    min-width: 0;
+    height: auto;
+    padding: 24px 20px;
+    align-items: stretch;
+    transform: translateX(calc(-100% - 24px));
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.65);
+    z-index: 1600;
+  }
+
+  .sideMenu.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sideMenu.active .logo .brand,
+  .sideMenu.active .nav-menu li a .navName {
+    display: inline;
+  }
+
+  .sideMenu.active .nav-menu li a {
+    width: 100%;
+    height: auto;
+    padding: 12px 18px;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .sideMenu.active .social {
+    flex-direction: row;
+  }
+
+  .mobile-close-btn {
+    display: inline-flex;
+  }
+
+  .sideMenu .logo {
+    font-size: 1.45rem;
+  }
+}

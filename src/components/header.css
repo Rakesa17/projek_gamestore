@@ -1,0 +1,166 @@
+.app-header {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  z-index: 1000;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.app-header .menu {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: none;
+  background: var(--bgColor);
+  color: #ffffff;
+  font-size: 1.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--neuShadowSm);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.app-header .menu:hover {
+  color: #2ce0f2;
+  box-shadow: var(--neuInset);
+}
+
+.userItems {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.userItems .icon {
+  position: relative;
+  color: #ffffff;
+  font-size: 1.25rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: none;
+  background: var(--bgColor);
+  box-shadow: var(--neuShadowSm);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.userItems .icon:hover {
+  color: #2ce0f2;
+  box-shadow: var(--neuInset);
+}
+
+.userItems .icon .like,
+.userItems .icon .bag {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 50px;
+  color: #ffffff;
+  background: var(--second);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  border: 2px solid var(--bgColor);
+}
+
+.userItems .avatar {
+  height: 50px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--neuShadowSm);
+  background: var(--bgColor);
+}
+
+.userItems .avatar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(9, 152, 168, 0.6);
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.userItems .avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.userItems .avatar .user {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.userItems .avatar .user span {
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: var(--fontAccent);
+  letter-spacing: 0.5px;
+}
+
+.userItems .avatar .user a {
+  color: #67e8f9;
+  font-size: 0.72rem;
+  transition: 0.2s;
+}
+
+.userItems .avatar .user a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 576px) {
+  .app-header {
+    padding: 14px 16px;
+  }
+
+  .userItems {
+    gap: 10px;
+  }
+
+  .userItems .icon,
+  .app-header .menu {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+  }
+
+  .userItems .avatar {
+    padding: 5px;
+    height: 42px;
+    gap: 0;
+  }
+
+  .userItems .avatar-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .userItems .avatar .user {
+    display: none;
+  }
+}

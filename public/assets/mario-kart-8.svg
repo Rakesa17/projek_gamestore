@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f5c"/>
+      <stop offset="45%" stop-color="#1942a8"/>
+      <stop offset="78%" stop-color="#c41e3a"/>
+      <stop offset="100%" stop-color="#ff3b30"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff3b30"/>
+      <stop offset="25%" stop-color="#ffcc00"/>
+      <stop offset="50%" stop-color="#34c759"/>
+      <stop offset="75%" stop-color="#00c7ff"/>
+      <stop offset="100%" stop-color="#af52de"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2742"/>
+      <stop offset="100%" stop-color="#0a1020"/>
+    </linearGradient>
+    <radialGradient id="boost" cx="76%" cy="54%" r="32%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#007aff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0b1f5c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#boost)"/>
+
+  <!-- Speed diagonal streaks -->
+  <g opacity="0.22" stroke="#ffffff" stroke-linecap="round">
+    <line x1="120" y1="90" x2="480" y2="210" stroke-width="4"/>
+    <line x1="300" y1="40" x2="820" y2="215" stroke-width="6"/>
+    <line x1="650" y1="60" x2="1220" y2="250" stroke-width="3"/>
+    <line x1="520" y1="260" x2="1240" y2="490" stroke-width="5"/>
+    <line x1="60" y1="300" x2="540" y2="455" stroke-width="3"/>
+  </g>
+
+  <!-- Sweeping anti-gravity race track -->
+  <path d="M-40,720 C240,460 560,340 1320,260 L1320,410 C680,465 390,565 180,720 Z" fill="url(#track)"/>
+  <path d="M-40,720 C240,460 560,340 1320,260" fill="none" stroke="url(#rainbow)" stroke-width="14" filter="url(#glow)"/>
+  <path d="M180,720 C390,565 680,465 1320,410" fill="none" stroke="#ff3b30" stroke-width="8"/>
+  <!-- Dashed center line -->
+  <path d="M80,715 C320,515 620,400 1310,335" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="34 26" opacity="0.7"/>
+
+  <!-- Checkered flag pattern accent top-right -->
+  <g transform="translate(960,-10) rotate(16)" opacity="0.22">
+    <rect x="0" y="0" width="48" height="48" fill="#fff"/>
+    <rect x="96" y="0" width="48" height="48" fill="#fff"/>
+    <rect x="192" y="0" width="48" height="48" fill="#fff"/>
+    <rect x="48" y="48" width="48" height="48" fill="#fff"/>
+    <rect x="144" y="48" width="48" height="48" fill="#fff"/>
+    <rect x="240" y="48" width="48" height="48" fill="#fff"/>
+    <rect x="0" y="96" width="48" height="48" fill="#fff"/>
+    <rect x="96" y="96" width="48" height="48" fill="#fff"/>
+    <rect x="192" y="96" width="48" height="48" fill="#fff"/>
+  </g>
+
+  <!-- Stylized racing kart emblem + wheels -->
+  <g transform="translate(900,400) rotate(-10)">
+    <!-- Boost flames -->
+    <polygon points="-240,18 -135,-8 -150,42" fill="#00e5ff" opacity="0.85" filter="url(#glow)"/>
+    <polygon points="-205,22 -140,4 -150,34" fill="#ffffff"/>
+    <!-- Body -->
+    <path d="M-135,10 C-110,-35 -20,-42 95,-18 C135,-8 158,10 155,34 C120,44 -70,48 -135,34 Z" fill="#ff2d20" stroke="#ffffff" stroke-width="4"/>
+    <path d="M-65,-25 L25,-28 L42,-4 L-50,0 Z" fill="#0b1f5c"/>
+    <circle cx="-12" cy="-2" r="24" fill="#ffffff"/>
+    <text x="-22" y="8" font-family="Orbitron, Arial, sans-serif" font-size="28" font-weight="800" fill="#ff2d20">8</text>
+    <!-- Hover Wheels -->
+    <ellipse cx="-88" cy="40" rx="34" ry="20" fill="#0f172a" stroke="#00e5ff" stroke-width="6" filter="url(#glow)"/>
+    <ellipse cx="92" cy="44" rx="32" ry="18" fill="#0f172a" stroke="#00e5ff" stroke-width="6" filter="url(#glow)"/>
+  </g>
+
+  <!-- Floating emblem badge: infinity 8 -->
+  <g transform="translate(950,175)" fill="none" stroke="#ffe14d" stroke-width="10" filter="url(#glow)" opacity="0.9">
+    <circle cx="-38" cy="0" r="34"/>
+    <circle cx="38" cy="0" r="34"/>
+  </g>
+
+  <!-- Genre pill -->
+  <g transform="translate(56,52)">
+    <rect width="208" height="34" rx="17" fill="#071026" fill-opacity="0.6" stroke="#00e5ff" stroke-opacity="0.7"/>
+    <circle cx="20" cy="17" r="5" fill="#ff3b30"/>
+    <text x="34" y="22" font-family="Orbitron, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" letter-spacing="2">SWITCH RACING</text>
+  </g>
+</svg>
