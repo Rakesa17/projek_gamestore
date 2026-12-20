@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { AppContext } from '../App.jsx';
 import './main.css';
 import SideMenu from '../components/SideMenu.jsx';
 import Header from '../components/Header.jsx';
@@ -9,6 +10,7 @@ import MyLibrary from './MyLibrary.jsx';
 import Bag from './Bag.jsx';
 
 function Main() {
+  const { setLibrary, setBag } = useContext(AppContext);
   const [active, setActive] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [games, setGames] = useState([]);
@@ -80,7 +82,26 @@ function Main() {
           throw new Error(`Failed to load catalog (${res.status})`);
         }
         const data = await res.json();
-        setGames(Array.isArray(data) ? data : []);
+        const catalog = Array.isArray(data) ? data : [];
+        setGames(catalog);
+
+        // Sync persisted library & bag items with latest catalog by _id
+        const catalogMap = new Map(catalog.map((game) => [game._id, game]));
+        const syncWithCatalog = (prevList) => {
+          const seen = new Set();
+          const synced = [];
+          prevList.forEach((item) => {
+            if (!item || seen.has(item._id)) return;
+            const latest = catalogMap.get(item._id);
+            if (latest) {
+              seen.add(latest._id);
+              synced.push(latest);
+            }
+          });
+          return synced;
+        };
+        setLibrary(syncWithCatalog);
+        setBag(syncWithCatalog);
       } catch (err) {
         setError(err.message || 'Failed to load game data');
       } finally {
@@ -88,7 +109,7 @@ function Main() {
       }
     };
     fetchData();
-  }, []);
+  }, [setLibrary, setBag]);
 
   return (
     <main className="app-main">

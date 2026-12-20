@@ -1,14 +1,16 @@
 .sideMenu {
   width: 20%;
+  min-width: 215px;
   height: 100%;
-  padding: 28px 22px;
+  padding: 26px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-radius: 30px;
   background: var(--bgColor);
   box-shadow: var(--neuShadow);
-  transition: width 0.45s ease, padding 0.45s ease, transform 0.35s ease;
+  transition: width 0.45s ease, min-width 0.45s ease, padding 0.45s ease,
+    transform 0.35s ease;
   overflow: hidden;
   flex-shrink: 0;
   z-index: 1200;
@@ -18,29 +20,42 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .sideMenu .logo {
   font-family: var(--fontDisplay);
   position: relative;
   text-decoration: none;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   color: #ffffff;
-  font-size: 1.75rem;
+  font-size: clamp(1.1rem, 1.35vw, 1.45rem);
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
+  line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.sideMenu .logo .brand {
+  display: inline-block;
+  line-height: 1;
   white-space: nowrap;
 }
 
 .sideMenu .logo i {
-  font-size: 2.1rem;
+  font-size: clamp(1.55rem, 1.8vw, 1.95rem);
+  line-height: 1;
   color: var(--second);
   filter: drop-shadow(0 0 10px rgba(9, 152, 168, 0.5));
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .mobile-close-btn {
@@ -54,6 +69,7 @@
   box-shadow: var(--neuShadowSm);
   align-items: center;
   justify-content: center;
+  line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
   transition: 0.25s;
@@ -76,23 +92,36 @@
 .sideMenu .nav-menu li a {
   text-decoration: none;
   color: #d6e2ec;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
+  line-height: 1;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 18px;
-  border-radius: 18px;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
   transition: 0.35s ease;
   white-space: nowrap;
 }
 
 .sideMenu .nav-menu li a i {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1;
   flex-shrink: 0;
   width: 24px;
-  text-align: center;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sideMenu .nav-menu li a .navName {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .sideMenu .nav-menu li a:hover {
@@ -116,22 +145,30 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   transition: 0.35s;
+}
+
+.sideMenu .social li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .sideMenu .social li a {
   text-decoration: none;
   color: #cfdbe6;
-  font-size: 1.25rem;
-  width: 42px;
-  height: 42px;
+  font-size: 1.15rem;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: 0.3s ease;
   box-shadow: var(--neuShadowSm);
+  flex-shrink: 0;
 }
 
 .sideMenu .social li a:hover {
@@ -155,8 +192,14 @@
 .sideMenu.active {
   width: 7%;
   min-width: 82px;
-  padding: 28px 12px;
+  padding: 26px 12px;
   align-items: center;
+}
+
+.sideMenu.active .sideMenu-top {
+  width: 100%;
+  justify-content: center;
+  gap: 0;
 }
 
 .sideMenu.active .logo .brand,
@@ -165,6 +208,7 @@
 }
 
 .sideMenu.active .logo {
+  width: 100%;
   justify-content: center;
   gap: 0;
 }
@@ -181,8 +225,9 @@
 }
 
 .sideMenu.active .nav-menu li a {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
+  min-height: 50px;
   padding: 0;
   justify-content: center;
   gap: 0;
@@ -191,6 +236,7 @@
 
 .sideMenu.active .social {
   flex-direction: column;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -216,21 +262,33 @@
     transform: translateX(0);
   }
 
+  .sideMenu.active .sideMenu-top {
+    justify-content: space-between;
+  }
+
+  .sideMenu.active .logo {
+    width: auto;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
   .sideMenu.active .logo .brand,
   .sideMenu.active .nav-menu li a .navName {
-    display: inline;
+    display: inline-flex;
   }
 
   .sideMenu.active .nav-menu li a {
     width: 100%;
     height: auto;
-    padding: 12px 18px;
+    min-height: 48px;
+    padding: 0 16px;
     justify-content: flex-start;
-    gap: 16px;
+    gap: 14px;
   }
 
   .sideMenu.active .social {
     flex-direction: row;
+    justify-content: space-between;
   }
 
   .mobile-close-btn {
@@ -238,6 +296,6 @@
   }
 
   .sideMenu .logo {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
   }
 }

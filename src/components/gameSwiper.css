@@ -56,9 +56,12 @@
 }
 
 .gameSlider .slide-category {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 10px;
-  padding: 4px 12px;
+  min-height: 26px;
+  padding: 0 12px;
   border-radius: 50px;
   background: rgba(9, 152, 168, 0.25);
   border: 1px solid rgba(44, 224, 242, 0.45);
@@ -66,8 +69,10 @@
   font-family: var(--fontAccent);
   font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 1px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .gameSlider .content h2 {
@@ -100,15 +105,19 @@
 .gameSlider .orderBtn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 10px 22px;
+  min-height: 44px;
+  padding: 0 22px;
   background: var(--second);
   color: #ffffff;
   border: none;
   border-radius: 12px;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: 0.5px;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(9, 152, 168, 0.45);
   transition: 0.25s ease;
@@ -121,8 +130,9 @@
 
 .gameSlider .playBtn {
   position: relative;
-  height: 48px;
-  width: 48px;
+  height: 46px;
+  width: 46px;
+  padding: 0;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -131,14 +141,23 @@
   justify-content: center;
   align-items: center;
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
+  line-height: 1;
   cursor: pointer;
   transition: 0.25s ease;
+  flex-shrink: 0;
 }
 
 .gameSlider .playBtn:hover {
   background: rgba(9, 152, 168, 0.45);
   transform: scale(1.06);
+}
+
+.gameSlider .playBtn .pause,
+.gameSlider .playBtn .play {
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .gameSlider .playBtn .pause {
@@ -147,7 +166,7 @@
 
 .gameSlider .playBtn .play {
   display: inline-flex;
-  margin-left: 2px;
+  transform: translateX(1px);
 }
 
 .gameSlider .playBtn.active .play {
@@ -277,11 +296,15 @@
   color: #ffffff;
   font-size: 0.76rem;
   font-weight: 600;
-  padding: 5px 12px;
+  line-height: 1;
+  min-height: 30px;
+  padding: 0 14px;
   border-radius: 50px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -297,11 +320,17 @@
   position: absolute;
   height: 46px;
   width: 46px;
+  padding: 0;
+  margin-top: -23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(15, 29, 44, 0.55);
   backdrop-filter: blur(12px);
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
+  line-height: 1;
   transition: 0.25s ease;
 }
 
@@ -312,8 +341,9 @@
 
 .gameSwiper .swiper-button-prev::after,
 .gameSwiper .swiper-button-next::after {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1;
   color: #ffffff;
 }
 
@@ -375,20 +405,22 @@
   }
 
   .gameSlider .orderBtn {
-    padding: 8px 16px;
+    min-height: 38px;
+    padding: 0 16px;
     font-size: 0.85rem;
   }
 
   .gameSlider .playBtn {
-    width: 42px;
-    height: 42px;
-    font-size: 1.3rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
   }
 
   .gameSwiper .swiper-button-prev,
   .gameSwiper .swiper-button-next {
     width: 36px;
     height: 36px;
+    margin-top: -18px;
   }
 
   .gameSwiper .swiper-button-prev::after,

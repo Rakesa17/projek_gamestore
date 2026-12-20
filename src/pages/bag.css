@@ -1,12 +1,18 @@
 .bag-count-pill {
-  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 14px;
   border-radius: 50px;
   font-family: var(--fontAccent);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
+  line-height: 1;
   color: #67e8f9;
   box-shadow: var(--neuInset);
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .shopBagTableWrap {
@@ -27,9 +33,11 @@
   font-family: var(--fontAccent);
   font-size: 0.9rem;
   font-weight: 700;
+  line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   padding: 12px;
+  vertical-align: middle;
   white-space: nowrap;
 }
 
@@ -67,17 +75,21 @@
 
 .checkoutBtn {
   border: none;
-  padding: 12px 26px;
+  min-height: 46px;
+  padding: 0 26px;
   border-radius: 14px;
   background: var(--second);
   color: #ffffff;
   font-family: var(--fontAccent);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.7px;
   text-transform: uppercase;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(9, 152, 168, 0.45);
@@ -172,9 +184,15 @@
 .modal-cancel-btn,
 .modal-confirm-btn {
   border: none;
-  padding: 10px 20px;
+  min-height: 42px;
+  padding: 0 20px;
   border-radius: 12px;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: 0.25s ease;
 }

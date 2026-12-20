@@ -47,14 +47,16 @@
   right: 0;
   width: 42px;
   height: 42px;
+  padding: 0;
   border: none;
   background: var(--bgColor);
   color: #dbeafe;
   border-radius: 0 0 0 20px;
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   font-size: 1.05rem;
+  line-height: 1;
   cursor: pointer;
   transition: 0.25s ease;
   box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.35);
@@ -87,13 +89,18 @@
 }
 
 .gameCard .gameType {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--second);
   color: #ffffff;
-  padding: 4px 11px;
-  border-radius: 10px;
+  min-height: 24px;
+  padding: 0 11px;
+  border-radius: 8px;
   font-family: var(--fontAccent);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   white-space: nowrap;
@@ -128,13 +135,19 @@
 }
 
 .gameCard .discount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #e11d48;
   color: #ffffff;
-  padding: 2px 7px;
-  border-radius: 7px;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
   font-size: 0.74rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.4px;
+  white-space: nowrap;
 }
 
 .gameCard .prevPrice {
@@ -167,12 +180,14 @@
   bottom: 0;
   width: 48px;
   height: 46px;
+  padding: 0;
   border: none;
   border-radius: 22px 0 24px 0;
   background: var(--second);
   color: #ffffff;
-  font-size: 1.2rem;
-  display: flex;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;

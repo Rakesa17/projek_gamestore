@@ -71,9 +71,15 @@ function Bag({ reference, sectionActive }) {
                     </th>
                     <th scope="col">Preview</th>
                     <th scope="col">Game</th>
-                    <th scope="col">Price</th>
-                    <th scope="col">Discount</th>
-                    <th scope="col">Payment</th>
+                    <th scope="col" className="text-center">
+                      Price
+                    </th>
+                    <th scope="col" className="text-center">
+                      Discount
+                    </th>
+                    <th scope="col" className="text-center">
+                      Payment
+                    </th>
                     <th scope="col" className="text-center">
                       Remove
                     </th>
@@ -130,7 +136,7 @@ function Bag({ reference, sectionActive }) {
             </div>
             <h3 id="checkoutModalTitle">Confirm Your Order</h3>
             <p className="checkout-modal-sub">
-              This is a demo checkout for RakesaPlay Nintendo Switch Store.
+              This is a demo checkout for RksPlay Nintendo Switch Store.
             </p>
             <div className="checkout-summary-box">
               <div>

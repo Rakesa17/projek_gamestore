@@ -13,11 +13,13 @@
 .app-header .menu {
   width: 46px;
   height: 46px;
+  padding: 0;
   border-radius: 14px;
   border: none;
   background: var(--bgColor);
   color: #ffffff;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -40,14 +42,16 @@
 .userItems .icon {
   position: relative;
   color: #ffffff;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1;
   width: 46px;
   height: 46px;
+  padding: 0;
   border-radius: 14px;
   border: none;
   background: var(--bgColor);
   box-shadow: var(--neuShadowSm);
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
@@ -62,21 +66,24 @@
 .userItems .icon .like,
 .userItems .icon .bag {
   position: absolute;
-  right: -4px;
-  bottom: -4px;
-  font-size: 0.72rem;
+  right: -5px;
+  bottom: -5px;
+  font-size: 0.68rem;
   font-weight: 700;
-  min-width: 21px;
-  height: 21px;
-  padding: 0 5px;
-  border-radius: 50px;
+  line-height: 1;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
   color: #ffffff;
   background: var(--second);
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  text-align: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   border: 2px solid var(--bgColor);
+  font-variant-numeric: tabular-nums;
 }
 
 .userItems .avatar {

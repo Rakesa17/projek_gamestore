@@ -1,6 +1,18 @@
 [
   {
     "_id": 1,
+    "title": "Super Mario Odyssey",
+    "description": "Join Mario and his new ally Cappy on a massive, globe-trotting 3D adventure across wondrous kingdoms. Capture enemies, collect Power Moons, and save Princess Peach from Bowser's wedding plans.",
+    "level": "Entry",
+    "category": "Adventure",
+    "rating": 5,
+    "discount": 0.2,
+    "price": 59.99,
+    "img": "/assets/super-mario-odyssey.svg",
+    "trailer": ""
+  },
+  {
+    "_id": 2,
     "title": "The Legend of Zelda: Tears of the Kingdom",
     "description": "Embark on an epic adventure across the vast lands and floating skies of Hyrule. Harness newfound abilities to craft ingenious machines, solve ancient shrines, and uncover the fate of the kingdom.",
     "level": "Intermediate",
@@ -12,55 +24,55 @@
     "trailer": ""
   },
   {
-    "_id": 2,
+    "_id": 3,
+    "title": "Super Mario Bros. Wonder",
+    "description": "Experience classic side-scrolling Mario magic turned upside down by Wonder Flowers. Trigger surreal surprises, transform with playful power-ups, and explore the vibrant Flower Kingdom solo or in co-op.",
+    "level": "Entry",
+    "category": "Adventure",
+    "rating": 5,
+    "discount": 0.1,
+    "price": 59.99,
+    "img": "/assets/mario-wonder.svg",
+    "trailer": ""
+  },
+  {
+    "_id": 4,
     "title": "Mario Kart 8 Deluxe",
     "description": "Hit the road with the definitive version of Mario Kart 8! Race across 48 remastered courses with anti-gravity turns, iconic Nintendo racers, and chaotic local or online multiplayer battles.",
     "level": "Entry",
     "category": "Racing",
     "rating": 5,
-    "discount": 0.2,
+    "discount": 0.25,
     "price": 59.99,
     "img": "/assets/mario-kart-8.svg",
     "trailer": ""
   },
   {
-    "_id": 3,
+    "_id": 5,
     "title": "Super Smash Bros. Ultimate",
-    "description": "Legendary gaming worlds collide in the ultimate crossover fighter. Master an enormous roster of iconic challengers, iconic stages, and lightning-fast battles built for solo or party play.",
+    "description": "Legendary gaming worlds collide in the ultimate crossover fighter. Master an enormous roster of iconic challengers, dynamic stages, and lightning-fast battles built for solo or party play.",
     "level": "High",
     "category": "Fighting",
     "rating": 5,
-    "discount": 0.1,
+    "discount": 0.15,
     "price": 59.99,
-    "img": "/assets/smash-bros.svg",
+    "img": "/assets/smash-bros-ultimate.svg",
     "trailer": ""
   },
   {
-    "_id": 4,
+    "_id": 6,
     "title": "Splatoon 3",
     "description": "Dive into the sun-scorched Splatlands for high-energy 4v4 Turf War action. Ink every corner with flashy new weapons, customize your Inkling or Octoling, and conquer Salmon Run co-op.",
     "level": "Intermediate",
-    "category": "Battle",
+    "category": "Action",
     "rating": 5,
-    "discount": 0.25,
+    "discount": 0.2,
     "price": 59.99,
     "img": "/assets/splatoon-3.svg",
     "trailer": ""
   },
   {
-    "_id": 5,
-    "title": "Pokémon UNITE",
-    "description": "Team up in fast-paced 5-on-5 strategic arena battles where every second counts. Evolve your Pokémon mid-match, coordinate Unite Moves, and score points together to dominate the arena.",
-    "level": "Entry",
-    "category": "MOBA",
-    "rating": 4,
-    "discount": 0,
-    "price": 0,
-    "img": "/assets/pokemon-unite.svg",
-    "trailer": ""
-  },
-  {
-    "_id": 6,
+    "_id": 7,
     "title": "Pokémon Scarlet",
     "description": "Explore the open-world Paldea region freely across sweeping plains, sparkling lakes, and mountain peaks. Catch, train, and battle alongside Koraidon while forging your own treasure hunt.",
     "level": "Entry",
@@ -72,27 +84,15 @@
     "trailer": ""
   },
   {
-    "_id": 7,
-    "title": "Hyrule Warriors: Age of Calamity",
-    "description": "Experience the dramatic events set 100 years before Breath of the Wild. Command Link, Zelda, and the four Champions against overwhelming legions in explosive tactical action battles.",
-    "level": "Intermediate",
-    "category": "Battle",
-    "rating": 4,
-    "discount": 0.35,
-    "price": 59.99,
-    "img": "/assets/hyrule-warriors.svg",
-    "trailer": ""
-  },
-  {
     "_id": 8,
-    "title": "ARMS",
-    "description": "Step into the spotlight in a bold, high-flying fighting sport powered by extendable spring arms. Mix and match punchy gear, read your rival's rhythm, and throw curve punches to win.",
-    "level": "Intermediate",
-    "category": "Fighting",
-    "rating": 4,
+    "title": "Metroid Dread",
+    "description": "Guide bounty hunter Samus Aran through the perilous depths of planet ZDR. Outrun relentless E.M.M.I. robots, master fluid combat counters, and uncover ancient secrets in intense side-scrolling action.",
+    "level": "High",
+    "category": "Action",
+    "rating": 5,
     "discount": 0.3,
     "price": 59.99,
-    "img": "/assets/arms.svg",
+    "img": "/assets/metroid-dread.svg",
     "trailer": ""
   }
 ]

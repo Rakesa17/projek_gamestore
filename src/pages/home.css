@@ -1,12 +1,15 @@
 .viewMore {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   color: #67e8f9;
   font-family: var(--fontAccent);
   font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.5px;
+  white-space: nowrap;
   transition: 0.25s ease;
 }
 

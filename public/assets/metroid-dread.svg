@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050b18"/>
+      <stop offset="48%" stop-color="#0b1f3b"/>
+      <stop offset="85%" stop-color="#132e52"/>
+      <stop offset="100%" stop-color="#2a0b1a"/>
+    </linearGradient>
+    <radialGradient id="neonCyan" cx="70%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.65"/>
+      <stop offset="48%" stop-color="#0284c7" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#050b18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dangerRed" cx="92%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#ff1e42" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#050b18" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#neonCyan)"/>
+  <rect width="1280" height="720" fill="url(#dangerRed)"/>
+
+  <!-- Sci-fi corridor hexagon grid -->
+  <g fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="2">
+    <polygon points="890,100 1070,200 1070,400 890,500 710,400 710,200"/>
+    <polygon points="890,150 1025,225 1025,375 890,450 755,375 755,225"/>
+    <line x1="0" y1="600" x2="1280" y2="600"/>
+    <line x1="580" y1="0" x2="755" y2="225"/>
+    <line x1="1200" y1="0" x2="1025" y2="225"/>
+    <line x1="580" y1="720" x2="755" y2="375"/>
+    <line x1="1200" y1="720" x2="1025" y2="375"/>
+  </g>
+
+  <!-- Iconic Screw Attack / S-Bolt Emblem -->
+  <g transform="translate(890,340)" filter="url(#glow)">
+    <circle r="165" fill="#091529" stroke="#00f0ff" stroke-width="6"/>
+    <circle r="138" fill="none" stroke="#ff2a4b" stroke-width="3" stroke-dasharray="22 14" opacity="0.8"/>
+    <!-- Stylized S energy bolt -->
+    <path d="M55,-118 L-62,-12 L10,-12 L-58,118 L72,8 L-4,8 Z" fill="#00f0ff" stroke="#ffffff" stroke-width="4"/>
+  </g>
+
+  <!-- E.M.M.I. menacing crimson eye flare -->
+  <g transform="translate(1110,165)" filter="url(#glow)">
+    <circle r="24" fill="#ff1e42"/>
+    <circle r="10" fill="#ffffff"/>
+    <line x1="-140" y1="0" x2="140" y2="0" stroke="#ff1e42" stroke-width="3" opacity="0.7"/>
+  </g>
+
+  <!-- Tech HUD scanlines -->
+  <g stroke="#00f0ff" stroke-opacity="0.3" stroke-width="2">
+    <line x1="610" y1="490" x2="725" y2="490"/>
+    <line x1="610" y1="504" x2="690" y2="504"/>
+    <line x1="1065" y1="490" x2="1175" y2="490"/>
+  </g>
+
+  <g transform="translate(56,52)">
+    <rect width="204" height="34" rx="17" fill="#050b18" fill-opacity="0.78" stroke="#00f0ff" stroke-opacity="0.82"/>
+    <circle cx="20" cy="17" r="5" fill="#ff1e42"/>
+    <text x="34" y="22" font-family="Orbitron, Arial, sans-serif" font-size="12" font-weight="700" fill="#67e8f9" letter-spacing="2">SWITCH ACTION</text>
+  </g>
+</svg>

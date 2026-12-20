@@ -17,10 +17,17 @@
   --fontAccent: 'Rajdhani', 'Roboto', sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+.bi::before {
+  display: block;
+  line-height: 1;
 }
 
 html,

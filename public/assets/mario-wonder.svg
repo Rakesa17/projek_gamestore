@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="32%" stop-color="#e11d48"/>
+      <stop offset="68%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <radialGradient id="burst" cx="72%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#3b0764" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#burst)"/>
+
+  <!-- Playful wonder waves -->
+  <path d="M0,480 Q240,380 480,470 T960,440 T1280,490 L1280,720 L0,720 Z" fill="#1e1b4b" opacity="0.42"/>
+  <path d="M0,565 Q300,500 620,575 T1280,535 L1280,720 L0,720 Z" fill="#0f172a" opacity="0.62"/>
+
+  <!-- Radiant Wonder Flower -->
+  <g transform="translate(895,345)" filter="url(#glow)">
+    <!-- Outer concentric glow rings -->
+    <circle r="215" fill="none" stroke="#fef08a" stroke-opacity="0.45" stroke-width="5" stroke-dasharray="18 14"/>
+    <circle r="175" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="4"/>
+
+    <!-- Colorful petals -->
+    <g>
+      <ellipse cx="0" cy="-102" rx="44" ry="70" fill="#38bdf8" stroke="#ffffff" stroke-width="4"/>
+      <ellipse cx="0" cy="102" rx="44" ry="70" fill="#f43f5e" stroke="#ffffff" stroke-width="4"/>
+      <ellipse cx="-102" cy="0" rx="70" ry="44" fill="#facc15" stroke="#ffffff" stroke-width="4"/>
+      <ellipse cx="102" cy="0" rx="70" ry="44" fill="#34d399" stroke="#ffffff" stroke-width="4"/>
+      <ellipse cx="-74" cy="-74" rx="42" ry="66" transform="rotate(-45 -74 -74)" fill="#a855f7" stroke="#ffffff" stroke-width="4"/>
+      <ellipse cx="74" cy="-74" rx="42" ry="66" transform="rotate(45 74 -74)" fill="#fb923c" stroke="#ffffff" stroke-width="4"/>
+      <ellipse cx="-74" cy="74" rx="42" ry="66" transform="rotate(45 -74 74)" fill="#ec4899" stroke="#ffffff" stroke-width="4"/>
+      <ellipse cx="74" cy="74" rx="42" ry="66" transform="rotate(-45 74 74)" fill="#22d3ee" stroke="#ffffff" stroke-width="4"/>
+    </g>
+
+    <!-- Inner smiling Wonder Core -->
+    <circle r="68" fill="#1e293b" stroke="#fef08a" stroke-width="6"/>
+    <circle cx="-22" cy="-6" r="14" fill="#ffffff"/>
+    <circle cx="22" cy="-6" r="14" fill="#ffffff"/>
+    <circle cx="-20" cy="-6" r="7" fill="#38bdf8"/>
+    <circle cx="20" cy="-6" r="7" fill="#38bdf8"/>
+    <path d="M-24,24 Q0,44 24,24" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating sparkle stars & coins -->
+  <g fill="#fef08a" filter="url(#glow)">
+    <polygon points="620,175 628,196 650,204 628,212 620,234 612,212 590,204 612,196"/>
+    <polygon points="1135,210 1141,226 1158,232 1141,238 1135,254 1129,238 1112,232 1129,226"/>
+    <circle cx="675" cy="495" r="14" fill="#facc15" stroke="#fff" stroke-width="3"/>
+    <circle cx="1115" cy="470" r="11" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+  </g>
+
+  <!-- Genre pill -->
+  <g transform="translate(56,52)">
+    <rect width="236" height="34" rx="17" fill="#1e1b4b" fill-opacity="0.72" stroke="#facc15" stroke-opacity="0.85"/>
+    <circle cx="20" cy="17" r="5" fill="#facc15"/>
+    <text x="34" y="22" font-family="Orbitron, Arial, sans-serif" font-size="12" font-weight="700" fill="#fef08a" letter-spacing="2">SWITCH ADVENTURE</text>
+  </g>
+</svg>

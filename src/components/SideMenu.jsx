@@ -20,7 +20,7 @@ function SideMenu({ active, mobileOpen, navData, sectionActive, closeMobile }) {
           }}
         >
           <i className="bi bi-controller"></i>
-          <span className="brand">RKSA Play</span>
+          <span className="brand">RksPlay</span>
         </a>
         <button
           type="button"
@@ -74,14 +74,14 @@ function SideMenu({ active, mobileOpen, navData, sectionActive, closeMobile }) {
           <a
             href="#share"
             className="share"
-            aria-label="Share RakesaPlay"
+            aria-label="Share RksPlay"
             onClick={(e) => {
               e.preventDefault();
               if (navigator.share) {
                 navigator
                   .share({
-                    title: 'RakesaPlay',
-                    text: 'Check out RakesaPlay Nintendo Switch Game Store!',
+                    title: 'RksPlay',
+                    text: 'Check out RksPlay Nintendo Switch Game Store!',
                     url: window.location.href,
                   })
                   .catch(() => {});

@@ -1,12 +1,18 @@
 .categories .results-pill {
-  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 14px;
   border-radius: 50px;
   font-family: var(--fontAccent);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
+  line-height: 1;
   color: #67e8f9;
   box-shadow: var(--neuInset);
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .filters {
@@ -19,16 +25,23 @@
 }
 
 .filters li button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 38px;
   color: #dbeafe;
-  padding: 9px 20px;
+  padding: 0 18px;
   border: none;
   border-radius: 12px;
   background: var(--bgColor);
   font-family: var(--fontAccent);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.6px;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   transition: 0.25s ease;
   box-shadow: var(--neuShadowSm);
@@ -100,7 +113,8 @@
   }
 
   .filters li button {
-    padding: 7px 14px;
+    min-height: 36px;
+    padding: 0 14px;
     font-size: 0.85rem;
   }
 }

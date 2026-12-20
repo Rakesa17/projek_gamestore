@@ -27,14 +27,14 @@ function ShopBagItem({ game, index }) {
         <span className="bag-game-title">{game.title}</span>
         <span className="bag-game-cat">{game.category}</span>
       </td>
-      <td className="text-nowrap">
+      <td className="text-nowrap text-center">
         {game.price === 0 ? (
           <span className="text-success fw-semibold">Free</span>
         ) : (
           `$${game.price.toFixed(2)}`
         )}
       </td>
-      <td className="text-nowrap">
+      <td className="text-nowrap text-center">
         {game.discount > 0 ? (
           <span className="bag-discount-badge">
             {(game.discount * 100).toFixed(0)}%
@@ -43,7 +43,7 @@ function ShopBagItem({ game, index }) {
           <span className="bag-no-discount">0%</span>
         )}
       </td>
-      <td className="text-nowrap bag-final-price">
+      <td className="text-nowrap text-center bag-final-price">
         {game.price === 0 ? (
           <span className="text-success">Free</span>
         ) : (

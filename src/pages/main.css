@@ -147,14 +147,18 @@
 
 .empty-cta {
   border: none;
-  padding: 12px 24px;
+  min-height: 44px;
+  padding: 0 24px;
   border-radius: 14px;
   background: var(--second);
   color: #ffffff;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: 0.5px;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(9, 152, 168, 0.4);
