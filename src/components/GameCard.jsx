@@ -1,15 +1,23 @@
-import React, { useContext } from 'react';
+import React, { memo, useContext, useState } from 'react';
 import { AppContext } from '../App.jsx';
 import GameRating from './GameRating.jsx';
 import './gameCard.css';
 
-function GameCard({ game }) {
+function GameCard({ game, index = 0 }) {
   const { library, setLibrary, bag, setBag, showToast } = useContext(AppContext);
+  const [likePop, setLikePop] = useState(false);
+  const [bagPop, setBagPop] = useState(false);
 
   const isInLibrary = library.some((item) => item._id === game._id);
   const isInBag = bag.some((item) => item._id === game._id);
 
+  const triggerPop = (setter) => {
+    setter(false);
+    requestAnimationFrame(() => setter(true));
+  };
+
   const handleToggleLibrary = (targetGame) => {
+    triggerPop(setLikePop);
     if (isInLibrary) {
       setLibrary(library.filter((item) => item._id !== targetGame._id));
       showToast(`Removed "${targetGame.title}" from My Library`, 'info');
@@ -20,6 +28,7 @@ function GameCard({ game }) {
   };
 
   const handleAddToBag = (targetGame) => {
+    triggerPop(setBagPop);
     if (isInBag) {
       showToast(`"${targetGame.title}" is already in My Bag`, 'warning');
       return;
@@ -32,7 +41,10 @@ function GameCard({ game }) {
     game.price === 0 ? 0 : (1 - game.discount) * game.price;
 
   return (
-    <div className="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12 d-flex">
+    <div
+      className="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12 d-flex gameCard-col"
+      style={{ animationDelay: `${Math.min(index * 45, 280)}ms` }}
+    >
       <div className="gameCard w-100">
         <div className="gameCard-img-wrap">
           <img
@@ -43,7 +55,8 @@ function GameCard({ game }) {
           />
           <button
             type="button"
-            className={`like ${isInLibrary ? 'active' : ''}`}
+            className={`like ${isInLibrary ? 'active' : ''} ${likePop ? 'is-pop' : ''}`}
+            onAnimationEnd={() => setLikePop(false)}
             onClick={() => handleToggleLibrary(game)}
             aria-label={
               isInLibrary
@@ -87,7 +100,8 @@ function GameCard({ game }) {
 
         <button
           type="button"
-          className={`addBag ${isInBag ? 'in-bag' : ''}`}
+          className={`addBag ${isInBag ? 'in-bag' : ''} ${bagPop ? 'is-pop' : ''}`}
+          onAnimationEnd={() => setBagPop(false)}
           onClick={() => handleAddToBag(game)}
           aria-label={
             isInBag
@@ -103,4 +117,4 @@ function GameCard({ game }) {
   );
 }
 
-export default GameCard;
+export default memo(GameCard);

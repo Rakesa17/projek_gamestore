@@ -55,7 +55,9 @@ function Main() {
       }
     });
 
-    if (sectionsContainerRef.current) {
+    if (window.innerWidth <= 991) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (sectionsContainerRef.current) {
       sectionsContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -130,41 +132,43 @@ function Main() {
       />
 
       <div className={`banner ${active ? 'active' : ''}`}>
-        <Header
-          toggleActive={handleToggleActive}
-          sectionActive={handleSectionActive}
-        />
+        <div className="sections-scroll" ref={sectionsContainerRef}>
+          <Header
+            toggleActive={handleToggleActive}
+            sectionActive={handleSectionActive}
+          />
 
-        <div className="container-fluid sections-scroll" ref={sectionsContainerRef}>
-          {error && (
-            <div className="catalog-alert" role="alert">
-              <i className="bi bi-exclamation-triangle-fill"></i>
-              <span>{error}</span>
-            </div>
-          )}
-
-          {loading ? (
-            <div className="catalog-loading">
-              <div className="spinner-border text-info" role="status">
-                <span className="visually-hidden">Loading...</span>
+          <div className="container-fluid sections-inner">
+            {error && (
+              <div className="catalog-alert" role="alert">
+                <i className="bi bi-exclamation-triangle-fill"></i>
+                <span>{error}</span>
               </div>
-              <p>Loading Nintendo Switch catalog...</p>
-            </div>
-          ) : (
-            <>
-              <Home
-                games={games}
-                reference={homeRef}
-                sectionActive={handleSectionActive}
-              />
-              <Categories games={games} reference={categoriesRef} />
-              <MyLibrary
-                reference={libraryRef}
-                sectionActive={handleSectionActive}
-              />
-              <Bag reference={bagRef} sectionActive={handleSectionActive} />
-            </>
-          )}
+            )}
+
+            {loading ? (
+              <div className="catalog-loading">
+                <div className="spinner-border text-info" role="status">
+                  <span className="visually-hidden">Loading...</span>
+                </div>
+                <p>Loading Nintendo Switch catalog...</p>
+              </div>
+            ) : (
+              <>
+                <Home
+                  games={games}
+                  reference={homeRef}
+                  sectionActive={handleSectionActive}
+                />
+                <Categories games={games} reference={categoriesRef} />
+                <MyLibrary
+                  reference={libraryRef}
+                  sectionActive={handleSectionActive}
+                />
+                <Bag reference={bagRef} sectionActive={handleSectionActive} />
+              </>
+            )}
+          </div>
         </div>
       </div>
     </main>

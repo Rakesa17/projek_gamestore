@@ -9,7 +9,7 @@
     "discount": 0.2,
     "price": 59.99,
     "img": "/assets/super-mario-odyssey.svg",
-    "trailer": ""
+    "trailer": "https://www.youtube.com/embed/5kcdRBHM7kM"
   },
   {
     "_id": 2,
@@ -21,7 +21,7 @@
     "discount": 0.15,
     "price": 69.99,
     "img": "/assets/zelda-totk.svg",
-    "trailer": ""
+    "trailer": "https://www.youtube.com/embed/uHGShqcAHlQ"
   },
   {
     "_id": 3,
@@ -33,7 +33,7 @@
     "discount": 0.1,
     "price": 59.99,
     "img": "/assets/mario-wonder.svg",
-    "trailer": ""
+    "trailer": "https://www.youtube.com/embed/JStAYvbeSHc"
   },
   {
     "_id": 4,
@@ -45,7 +45,7 @@
     "discount": 0.25,
     "price": 59.99,
     "img": "/assets/mario-kart-8.svg",
-    "trailer": ""
+    "trailer": "https://www.youtube.com/embed/tKlRN2YpxRE"
   },
   {
     "_id": 5,
@@ -57,7 +57,7 @@
     "discount": 0.15,
     "price": 59.99,
     "img": "/assets/smash-bros-ultimate.svg",
-    "trailer": ""
+    "trailer": "https://www.youtube.com/embed/hkTzHcHTcME"
   },
   {
     "_id": 6,
@@ -69,7 +69,7 @@
     "discount": 0.2,
     "price": 59.99,
     "img": "/assets/splatoon-3.svg",
-    "trailer": ""
+    "trailer": "https://www.youtube.com/embed/-xh-HuNsoBw"
   },
   {
     "_id": 7,
@@ -81,7 +81,7 @@
     "discount": 0.2,
     "price": 59.99,
     "img": "/assets/pokemon-scarlet.svg",
-    "trailer": ""
+    "trailer": "https://www.youtube.com/embed/yBPdzeF0lC4"
   },
   {
     "_id": 8,
@@ -93,6 +93,6 @@
     "discount": 0.3,
     "price": 59.99,
     "img": "/assets/metroid-dread.svg",
-    "trailer": ""
+    "trailer": "https://www.youtube.com/embed/V_XnbTayTH4"
   }
 ]

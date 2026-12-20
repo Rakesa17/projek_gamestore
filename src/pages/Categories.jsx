@@ -99,9 +99,12 @@ function Categories({ games, reference }) {
       </div>
 
       {games && games.length > 0 && data.length > 0 ? (
-        <div className="row g-4">
-          {data.map((game) => (
-            <GameCard key={game._id} game={game} />
+        <div
+          className="row g-4"
+          key={`${selectedCategory}-${text.trim().toLowerCase()}`}
+        >
+          {data.map((game, index) => (
+            <GameCard key={game._id} game={game} index={index} />
           ))}
         </div>
       ) : (

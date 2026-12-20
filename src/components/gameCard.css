@@ -1,28 +1,36 @@
+.gameCard-col {
+  animation: cardStaggerIn 0.34s var(--ease-apple) both;
+}
+
 .gameCard {
   position: relative;
   display: flex;
   flex-direction: column;
   padding: 16px 16px 20px;
-  border-radius: 24px;
-  background: var(--bgColor);
-  box-shadow: var(--neuShadow);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  background-color: rgba(25, 41, 56, 0.86);
+  box-shadow: var(--neuShadow), var(--surfaceHighlight);
+  border: 1px solid var(--surfaceBorder);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.25s var(--ease-apple),
+    border-color 0.22s ease;
   height: 100%;
 }
 
 .gameCard:hover {
   transform: translateY(-4px);
-  box-shadow: -7px -7px 18px rgba(255, 255, 255, 0.1),
-    7px 7px 20px rgba(0, 0, 0, 0.45);
+  border-color: rgba(103, 232, 249, 0.28);
+}
+
+.gameCard:active {
+  transform: translateY(-1px) scale(0.985);
 }
 
 .gameCard-img-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   background: #0d1d2d;
   margin-bottom: 14px;
@@ -33,14 +41,14 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.38s var(--ease-apple);
 }
 
 .gameCard:hover .gameCard-img-wrap img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
-/* Integrated Heart Corner Button */
+/* Integrated Heart Corner Button (No heavy blur) */
 .gameCard .like {
   position: absolute;
   top: 0;
@@ -49,26 +57,38 @@
   height: 42px;
   padding: 0;
   border: none;
-  background: var(--bgColor);
+  background-color: rgba(20, 34, 48, 0.88);
   color: #dbeafe;
-  border-radius: 0 0 0 20px;
+  border-radius: 0 0 0 18px;
+  border-left: 1px solid var(--surfaceBorder);
+  border-bottom: 1px solid var(--surfaceBorder);
   display: inline-flex;
   justify-content: center;
   align-items: center;
   font-size: 1.05rem;
   line-height: 1;
   cursor: pointer;
-  transition: 0.25s ease;
-  box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.35);
+  transition: color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s var(--ease-apple);
 }
 
 .gameCard .like:hover {
   color: #2ce0f2;
+  background-color: rgba(15, 29, 43, 0.96);
+}
+
+.gameCard .like:active {
+  transform: scale(0.9);
 }
 
 .gameCard .like.active {
-  color: #0998a8;
-  text-shadow: 0 0 10px rgba(9, 152, 168, 0.65);
+  color: #2ce0f2;
+}
+
+.gameCard .like.is-pop i,
+.gameCard .addBag.is-pop i {
+  animation: iconPop 0.32s var(--ease-spring);
 }
 
 .gameCard-body {
@@ -92,8 +112,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--second);
-  color: #ffffff;
+  background-color: rgba(9, 152, 168, 0.34);
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  color: #e0f9ff;
   min-height: 24px;
   padding: 0 11px;
   border-radius: 8px;
@@ -138,7 +159,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #e11d48;
+  background-color: #d91b46;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
   min-height: 22px;
   padding: 0 8px;
@@ -182,8 +204,8 @@
   height: 46px;
   padding: 0;
   border: none;
-  border-radius: 22px 0 24px 0;
-  background: var(--second);
+  border-radius: 20px 0 22px 0;
+  background-color: #0998a8;
   color: #ffffff;
   font-size: 1.15rem;
   line-height: 1;
@@ -191,19 +213,23 @@
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: 0.25s ease;
-  box-shadow: -3px -3px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s var(--ease-apple),
+    background-color 0.2s ease;
 }
 
 .gameCard .addBag:hover {
-  background: #0bb4c7;
+  background-color: #0bb4c7;
   transform: scale(1.05);
 }
 
+.gameCard .addBag:active {
+  transform: scale(0.92);
+}
+
 .gameCard .addBag.in-bag {
-  background: #10b981;
+  background-color: #10b981;
 }
 
 .gameCard .addBag.in-bag:hover {
-  background: #059669;
+  background-color: #059669;
 }

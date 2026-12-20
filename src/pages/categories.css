@@ -5,6 +5,8 @@
   min-height: 30px;
   padding: 0 14px;
   border-radius: 50px;
+  background-color: rgba(25, 41, 56, 0.86);
+  border: 1px solid var(--surfaceBorder);
   font-family: var(--fontAccent);
   font-size: 0.88rem;
   font-weight: 700;
@@ -32,9 +34,9 @@
   min-height: 38px;
   color: #dbeafe;
   padding: 0 18px;
-  border: none;
+  border: 1px solid var(--surfaceBorder);
   border-radius: 12px;
-  background: var(--bgColor);
+  background-color: rgba(25, 41, 56, 0.86);
   font-family: var(--fontAccent);
   font-size: 0.95rem;
   font-weight: 700;
@@ -43,17 +45,27 @@
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: transform 0.2s var(--ease-apple),
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
   box-shadow: var(--neuShadowSm);
 }
 
 .filters li button:hover {
   color: #2ce0f2;
+  border-color: rgba(103, 232, 249, 0.35);
   transform: translateY(-1px);
 }
 
+.filters li button:active {
+  transform: scale(0.95);
+}
+
 .filters li button.active {
-  color: #2ce0f2;
+  color: #67e8f9;
+  background-color: rgba(9, 152, 168, 0.24);
+  border-color: rgba(103, 232, 249, 0.5);
   box-shadow: var(--neuInset);
 }
 
@@ -66,8 +78,14 @@
   height: 48px;
   padding: 0 16px;
   border-radius: 14px;
-  background: var(--bgColor);
+  border: 1px solid var(--surfaceBorder);
+  background-color: rgba(19, 32, 45, 0.88);
   box-shadow: var(--neuInset);
+  transition: border-color 0.2s ease;
+}
+
+.search:focus-within {
+  border-color: rgba(9, 152, 168, 0.6);
 }
 
 .search > i {
@@ -100,11 +118,15 @@
   justify-content: center;
   padding: 4px;
   font-size: 0.85rem;
-  transition: 0.2s;
+  transition: color 0.2s ease, transform 0.18s ease;
 }
 
 .clear-search:hover {
   color: #ffffff;
+}
+
+.clear-search:active {
+  transform: scale(0.88);
 }
 
 @media (max-width: 576px) {

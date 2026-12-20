@@ -5,6 +5,8 @@
   min-height: 30px;
   padding: 0 14px;
   border-radius: 50px;
+  background-color: rgba(25, 41, 56, 0.86);
+  border: 1px solid var(--surfaceBorder);
   font-family: var(--fontAccent);
   font-size: 0.88rem;
   font-weight: 700;

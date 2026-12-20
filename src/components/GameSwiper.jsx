@@ -1,71 +1,66 @@
-import React, { useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
-import 'swiper/css/effect-coverflow';
 import 'swiper/css/navigation';
-import { EffectCoverflow, Navigation, Autoplay } from 'swiper/modules';
+import { Navigation } from 'swiper/modules';
 import GameSlide from './GameSlide.jsx';
 import './gameSwiper.css';
 
-function GameSwiper({ games, sectionActive }) {
-  const [active, setActive] = useState(false);
+const SWIPER_MODULES = [Navigation];
+const SWIPER_NO_SWIPING_SELECTOR = 'swiper-no-swiping';
 
-  const handleToggleVideo = () => {
-    setActive((prev) => !prev);
-  };
+function GameSwiper({ games, sectionActive }) {
+  const [playingGameId, setPlayingGameId] = useState(null);
+  const prevIndexRef = useRef(0);
+
+  const handleToggleTrailer = useCallback((gameId) => {
+    setPlayingGameId((prev) => (prev === gameId ? null : gameId));
+  }, []);
+
+  const handleCloseTrailer = useCallback(() => {
+    setPlayingGameId(null);
+  }, []);
+
+  const handleRealIndexChange = useCallback((swiper) => {
+    if (swiper.realIndex !== prevIndexRef.current) {
+      prevIndexRef.current = swiper.realIndex;
+      setPlayingGameId(null);
+    }
+  }, []);
 
   if (!games || games.length === 0) return null;
 
   return (
     <Swiper
-      effect="coverflow"
+      effect="slide"
       grabCursor={true}
       navigation={true}
       loop={games.length > 1}
-      centeredSlides={true}
-      slidesPerView="auto"
-      coverflowEffect={{
-        rotate: 35,
-        stretch: 200,
-        depth: 250,
-        modifier: 1,
-        slideShadows: true,
+      slidesPerView={1}
+      spaceBetween={24}
+      speed={450}
+      threshold={8}
+      noSwiping={true}
+      noSwipingClass={SWIPER_NO_SWIPING_SELECTOR}
+      modules={SWIPER_MODULES}
+      onSwiper={(swiper) => {
+        prevIndexRef.current = swiper.realIndex;
       }}
-      autoplay={
-        active
-          ? false
-          : {
-              delay: 3500,
-              disableOnInteraction: false,
-            }
-      }
-      breakpoints={{
-        0: {
-          slidesPerView: 1,
-          spaceBetween: 16,
-          effect: 'slide',
-        },
-        768: {
-          slidesPerView: 1,
-          spaceBetween: 20,
-          effect: 'slide',
-        },
-        992: {
-          slidesPerView: 'auto',
-        },
-      }}
-      modules={[EffectCoverflow, Navigation, Autoplay]}
-      onSlideChange={() => setActive(false)}
+      onRealIndexChange={handleRealIndexChange}
       className="gameSwiper"
     >
       {games.map((game) => (
         <SwiperSlide key={game._id}>
-          <GameSlide
-            game={game}
-            active={active}
-            toggleVideo={handleToggleVideo}
-            sectionActive={sectionActive}
-          />
+          {({ isActive }) => (
+            <GameSlide
+              game={game}
+              isPlaying={playingGameId === game._id}
+              isActive={isActive}
+              onToggleTrailer={handleToggleTrailer}
+              onCloseTrailer={handleCloseTrailer}
+              sectionActive={sectionActive}
+            />
+          )}
         </SwiperSlide>
       ))}
     </Swiper>

@@ -1,12 +1,17 @@
 .app-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 28px;
+  padding: 14px 26px;
   z-index: 1000;
-  background: transparent;
+  background: rgba(25, 41, 56, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
   flex-shrink: 0;
 }
 
@@ -15,8 +20,8 @@
   height: 46px;
   padding: 0;
   border-radius: 14px;
-  border: none;
-  background: var(--bgColor);
+  border: 1px solid var(--surfaceBorder);
+  background-color: rgba(25, 41, 56, 0.86);
   color: #ffffff;
   font-size: 1.35rem;
   line-height: 1;
@@ -25,18 +30,24 @@
   justify-content: center;
   box-shadow: var(--neuShadowSm);
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: transform 0.2s var(--ease-apple),
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .app-header .menu:hover {
   color: #2ce0f2;
-  box-shadow: var(--neuInset);
+  border-color: rgba(9, 152, 168, 0.45);
+}
+
+.app-header .menu:active {
+  transform: scale(0.93);
 }
 
 .userItems {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .userItems .icon {
@@ -48,19 +59,25 @@
   height: 46px;
   padding: 0;
   border-radius: 14px;
-  border: none;
-  background: var(--bgColor);
+  border: 1px solid var(--surfaceBorder);
+  background-color: rgba(25, 41, 56, 0.86);
   box-shadow: var(--neuShadowSm);
   display: inline-flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: transform 0.2s var(--ease-apple),
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .userItems .icon:hover {
   color: #2ce0f2;
-  box-shadow: var(--neuInset);
+  border-color: rgba(9, 152, 168, 0.45);
+}
+
+.userItems .icon:active {
+  transform: scale(0.93);
 }
 
 .userItems .icon .like,
@@ -76,12 +93,11 @@
   padding: 0;
   border-radius: 50%;
   color: #ffffff;
-  background: var(--second);
+  background-color: var(--second);
   display: inline-flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   border: 2px solid var(--bgColor);
   font-variant-numeric: tabular-nums;
 }
@@ -90,11 +106,12 @@
   height: 50px;
   padding: 6px 14px 6px 8px;
   border-radius: 14px;
+  border: 1px solid var(--surfaceBorder);
   display: flex;
   align-items: center;
   gap: 12px;
   box-shadow: var(--neuShadowSm);
-  background: var(--bgColor);
+  background-color: rgba(25, 41, 56, 0.86);
 }
 
 .userItems .avatar-btn {
@@ -107,6 +124,16 @@
   background: transparent;
   cursor: pointer;
   flex-shrink: 0;
+  transition: transform 0.2s var(--ease-apple), border-color 0.2s ease;
+}
+
+.userItems .avatar-btn:hover {
+  transform: scale(1.06);
+  border-color: #2ce0f2;
+}
+
+.userItems .avatar-btn:active {
+  transform: scale(0.94);
 }
 
 .userItems .avatar-btn img {
@@ -133,16 +160,28 @@
 .userItems .avatar .user a {
   color: #67e8f9;
   font-size: 0.72rem;
-  transition: 0.2s;
+  transition: color 0.2s ease;
 }
 
 .userItems .avatar .user a:hover {
   color: #ffffff;
 }
 
+/* Disable backdrop-filter on tablet & mobile for 60fps */
+@media (max-width: 991px) {
+  .app-header {
+    padding: 12px 16px;
+    border-radius: 24px 24px 0 0;
+    background: rgba(25, 41, 56, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 @media (max-width: 576px) {
   .app-header {
-    padding: 14px 16px;
+    padding: 12px 14px;
+    border-radius: 20px 20px 0 0;
   }
 
   .userItems {

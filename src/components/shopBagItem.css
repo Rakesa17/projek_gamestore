@@ -88,8 +88,8 @@
   height: 38px;
   padding: 0;
   border-radius: 12px;
-  border: none;
-  background: var(--bgColor);
+  border: 1px solid var(--surfaceBorder);
+  background-color: rgba(25, 41, 56, 0.86);
   color: #fda4af;
   box-shadow: var(--neuShadowSm);
   display: inline-flex;
@@ -98,11 +98,17 @@
   font-size: 1.05rem;
   line-height: 1;
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: transform 0.2s var(--ease-apple),
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .removeBagBtn:hover {
   color: #ffffff;
-  background: #e11d48;
-  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45);
+  background-color: #e11d48;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.removeBagBtn:active {
+  transform: scale(0.92);
 }

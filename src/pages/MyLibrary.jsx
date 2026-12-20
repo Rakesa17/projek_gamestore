@@ -35,8 +35,8 @@ function MyLibrary({ reference, sectionActive }) {
         </div>
       ) : (
         <div className="row g-4">
-          {library.map((game) => (
-            <GameCard key={game._id} game={game} />
+          {library.map((game, index) => (
+            <GameCard key={game._id} game={game} index={index} />
           ))}
         </div>
       )}

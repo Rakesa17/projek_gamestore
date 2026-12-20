@@ -32,8 +32,8 @@ function Home({ games, reference, sectionActive }) {
 
       <div className="row g-4">
         {games &&
-          games.slice(0, 4).map((game) => (
-            <GameCard key={game._id} game={game} />
+          games.slice(0, 4).map((game, index) => (
+            <GameCard key={game._id} game={game} index={index} />
           ))}
       </div>
     </section>
